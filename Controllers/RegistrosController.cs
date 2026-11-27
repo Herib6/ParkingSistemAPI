@@ -26,7 +26,7 @@ namespace ParkingSystemAPI.Controllers
                 buscar = buscar.ToUpper().Trim();
                 registros = registros.Where(r => 
                     r.VehiculoId.ToString().Contains(buscar) || 
-                    r.Vehiculo.Placa.ToUpper().Contains(buscar));
+                    (r.Vehiculo != null && r.Vehiculo.Placa.ToUpper().Contains(buscar)));
             }
 
             if (!string.IsNullOrEmpty(fechaInicio) && DateTime.TryParse(fechaInicio, out var inicio))

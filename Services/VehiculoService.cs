@@ -183,7 +183,7 @@ namespace ParkingSystemAPI.Services
                     .Where(r => r.VehiculoId != vehiculoId && 
                                !r.FechaSalida.HasValue)
                     .Include(r => r.Vehiculo)
-                    .FirstOrDefaultAsync(r => r.Vehiculo.Placa == vehiculo.Placa);
+                    .FirstOrDefaultAsync(r => r.Vehiculo != null && r.Vehiculo.Placa == vehiculo.Placa);
 
                 if (otraInstancia != null)
                     return (false, "Existe otro vehículo con la misma placa activo en el parqueo");
@@ -296,8 +296,9 @@ namespace ParkingSystemAPI.Services
             if (string.IsNullOrWhiteSpace(vehiculo.Placa))
                 return (false, "La placa es obligatoria");
 
-            if (vehiculo.Placa.Length > 8)
-                return (false, "La placa no debe exceder 8 caracteres");
+            var placaLimpia = vehiculo.Placa.Trim();
+            if (placaLimpia.Length < 3 || placaLimpia.Length > 8)
+                return (false, "La placa debe tener entre 3 y 8 caracteres");
 
             if (string.IsNullOrWhiteSpace(vehiculo.Tipo))
                 return (false, "El tipo de vehículo es obligatorio");
