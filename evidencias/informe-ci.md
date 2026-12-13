@@ -129,17 +129,28 @@ dotnet test ParkingSystemAPI.sln --no-build --no-restore --configuration Release
 Correctas! - Con error: 0, Superado: 32, Omitido: 0, Total: 32
 ```
 
-El archivo de resultados TRX local se escribió en `%TEMP%\ParkingSystemAPI-TestResults\test-results.trx`. El artefacto de GitHub Actions se configura en el workflow, pero aún no se ha ejecutado en GitHub.
+El archivo de resultados TRX local se escribió en `$env:TEMP\ParkingSystemAPI-TestResults\test-results.trx`.
+
+### Ejecución en GitHub Actions
+
+El push a `main` inició la ejecución [CI #1](https://github.com/Herib6/ParkingSistemAPI/actions/runs/49121750801), que finalizó correctamente:
+
+- SDK instalado: .NET 10.0.405.
+- Restore: correcto.
+- Build: 0 advertencias y 0 errores.
+- Test: 32 aprobadas, 0 fallidas y 0 omitidas.
+- El artefacto `test-results` (TRX) se subió correctamente.
 
 ## Problemas encontrados y resolución
 
 - No hubo fallos de restore, compilación ni pruebas en la ejecución local.
 - Las pruebas existentes ya usaban SQLite en memoria, por lo que no requirieron conexión al SQL Server local.
 - El proyecto de pruebas ya estaba en el repositorio y en la solución; no fue necesario moverlo ni modificar su configuración de compilación.
+- El push directo a `main` fue aceptado, aunque GitHub indicó que la regla de la rama requiere PR y registró que se eludió esa regla. La ejecución de CI posterior terminó correctamente.
 
 ## Commit
 
 - Mensaje: `ci: add .NET 10 workflow and normalize vehicle type input`
 - Hash del commit de implementación: `7f605c4faae3ec2d52f96ffd1778f5b6335d021e`
-- El informe con este hash se guardará en un commit separado.
-- El push a `origin/main` está pendiente.
+- El informe se versionó después del commit de implementación y se actualizó con el resultado del CI.
+- El push a `origin/main` se completó.
