@@ -304,8 +304,12 @@ namespace ParkingSystemAPI.Services
                 return (false, "El tipo de vehículo es obligatorio");
 
             var tiposValidos = new[] { "Auto", "SUV", "Moto", "Camión", "Otro" };
-            if (!tiposValidos.Contains(vehiculo.Tipo))
+            var tipoLimpio = vehiculo.Tipo.Trim();
+            var tipoCanonico = tiposValidos.FirstOrDefault(tipo =>
+                string.Equals(tipo, tipoLimpio, StringComparison.OrdinalIgnoreCase));
+            if (tipoCanonico == null)
                 return (false, "Tipo de vehículo inválido");
+            vehiculo.Tipo = tipoCanonico;
 
             if (string.IsNullOrWhiteSpace(vehiculo.Color))
                 return (false, "El color es obligatorio");

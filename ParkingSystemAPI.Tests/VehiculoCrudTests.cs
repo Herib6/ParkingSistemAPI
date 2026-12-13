@@ -21,6 +21,17 @@ public class VehiculoCrudTests : IDisposable
         Assert.Equal(7, r.vehiculo.UsuarioIdCreacion);
     }
 
+    [Theory]
+    [InlineData("auto", "Auto")]
+    [InlineData(" SUV ", "SUV")]
+    public async Task Crear_TipoConEspaciosOMayusculasMixtas_NormalizaTipo(string tipo, string tipoEsperado)
+    {
+        var r = await _db.Service.CrearVehiculoAsync(Nuevo(tipo: tipo), usuarioId: 1);
+
+        Assert.True(r.success);
+        Assert.Equal(tipoEsperado, r.vehiculo!.Tipo);
+    }
+
     [Fact] // CP-02.2
     public async Task Crear_PlacaDuplicada_Rechaza()
     {
