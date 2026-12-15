@@ -79,7 +79,7 @@ namespace ParkingSystemAPI.Services
 
                 // Validar que la placa sea única
                 if (await _repository.ExistsByPlacaAsync(vehiculo.Placa))
-                    return (false, "La placa ya existe en el sistema", null);
+                    return (false, "La placa ya está registrada. Ingrese una placa diferente.", null);
 
                 // Asegurar valores
                 vehiculo.Estado = "Fuera";
@@ -113,7 +113,7 @@ namespace ParkingSystemAPI.Services
                 // Validar que la placa sea única (excluyendo el vehículo actual)
                 if (vehiculo.Placa != existente.Placa && 
                     await _repository.ExistsByPlacaAsync(vehiculo.Placa, vehiculo.Id))
-                    return (false, "La placa ya existe en el sistema", null);
+                    return (false, "La placa ya está registrada. Ingrese una placa diferente.", null);
 
                 // Mantener datos de auditoría
                 vehiculo.FechaCreacion = existente.FechaCreacion;
