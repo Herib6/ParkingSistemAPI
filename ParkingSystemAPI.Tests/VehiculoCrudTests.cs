@@ -33,11 +33,24 @@ public class VehiculoCrudTests : IDisposable
     }
 
     [Fact] // CP-02.2
-    public async Task Crear_PlacaDuplicada_Rechaza()
+    public async Task Crear_PlacaDuplicada_RechazaConMensajeAccionable()
     {
         _db.AddVehiculo("ABC123");
         var r = await _db.Service.CrearVehiculoAsync(Nuevo("abc123"), 1);
+
         Assert.False(r.success);
+        Assert.Equal("La placa ya está registrada. Ingrese una placa diferente.", r.message);
+        Assert.Null(r.vehiculo);
+    }
+
+    [Fact]
+    public async Task Crear_PlacaNueva_SeRegistraCorrectamente()
+    {
+        var r = await _db.Service.CrearVehiculoAsync(Nuevo("new123"), 1);
+
+        Assert.True(r.success);
+        Assert.Equal("Vehículo creado exitosamente", r.message);
+        Assert.Equal("NEW123", r.vehiculo!.Placa);
     }
 
     [Theory] // CP-02.3
