@@ -19,7 +19,7 @@ La gestión manual de un estacionamiento (cuadernos u hojas de cálculo) genera 
 ## Funcionalidades principales
 
 ### Gestión de vehículos
-- Crear vehículos con validación de placa única.
+- Crear vehículos con validación de placa única y un mensaje claro cuando la placa ya está registrada.
 - Consultar con búsqueda avanzada, filtros y paginación.
 - Editar información con auditoría visible.
 - Eliminar con validaciones de seguridad.
@@ -137,7 +137,7 @@ ParkingSystemAPI/
 ---
 
 ## Estado actual del proyecto
-**Versión actual: v1.0**
+**Versión actual: v1.1.0**
 
 | Área | Estado |
 |------|--------|
@@ -145,7 +145,7 @@ ParkingSystemAPI/
 | Frontend (formularios validados, interfaz responsiva, estilos) | Implementado |
 | Base de datos (migración, auditoría, relaciones, datos de prueba) | Implementado |
 | Pruebas manuales de los flujos principales | Realizadas |
-| Pruebas unitarias | Pendiente |
+| Pruebas unitarias | Implementadas y ejecutadas |
 | Autorización por roles | Pendiente |
 
 ## Pruebas manuales realizadas
